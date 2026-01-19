@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: linkedin-job-auto-apply
+    env: node
+    buildCommand: npm install && cd client && npm install && npm run build && cd ..
+    startCommand: node server/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: LINKEDIN_EMAIL
+        sync: false
+      - key: LINKEDIN_PASSWORD
+        sync: false
+      - key: CLIENT_URL
+        value: https://your-frontend-url.vercel.app
+
+databases:
+  - name: mongodb
+    databaseName: linkedin-jobs
+    plan: starter
