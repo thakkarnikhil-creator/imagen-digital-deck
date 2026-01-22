@@ -1,0 +1,7 @@
+# WhatsApp Auto-Responder Dependencies
+
+# Selenium for browser automation
+selenium>=4.15.0
+
+# WebDriver Manager for automatic driver downloads
+webdriver-manager>=4.0.1
